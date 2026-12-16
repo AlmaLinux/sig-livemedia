@@ -4,6 +4,11 @@
 Vagrant.configure('2') do |config|
   config.vagrant.plugins = 'vagrant-libvirt'
 
+  # Vagrant boxes come from the AlmaLinux Vagrant box catalog: HCP Vagrant
+  # (Vagrant Cloud) shuts down on 2026-12-31. A VAGRANT_SERVER_URL in the
+  # environment still takes precedence.
+  config.vm.box_server_url = 'https://vagrant.almalinux.org'
+
   config.vm.synced_folder '.', '/vagrant', type: 'virtiofs'
 
   config.vm.provider 'libvirt' do |v|
